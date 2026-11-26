@@ -1,7 +1,7 @@
 # Submission – Mudasir Ahmad, AI-Native Full Stack Developer Assignment
 
-- **Live product URL:** <ADD DEPLOYED URL>
-- **Walkthrough video:** see `VIDEO_LINK.txt`
+- **Live product URL:** https://ajaia-docs-00is.onrender.com
+- **Walkthrough video:** https://www.loom.com/share/66159f6ef03f47a4a73bac2f44373af0 (also in `VIDEO_LINK.txt`)
 - **Demo accounts:** alice@example.com, bob@example.com, carol@example.com (no password; pick on the sign-in screen)
 
 ## Included in this folder

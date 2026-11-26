@@ -144,7 +144,7 @@ section h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; lette
   .paper .tiptap { padding: 32px 24px; }
   .table-head, .table-row { grid-template-columns: 1fr 110px; }
   .table-head span:nth-child(2), .table-row span:nth-child(2) { display: none; }
-  .account-text { display: none; }
+  .account .account-text { display: none; }
 }
 
 /* Motion: short, subtle transitions; disabled for users who prefer reduced motion. */

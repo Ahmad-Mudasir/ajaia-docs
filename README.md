@@ -2,7 +2,10 @@
 
 A small full-stack document editor inspired by Google Docs: create, rename, edit (rich text), save/reopen, import `.txt`/`.md` files, and share documents with other users.
 
-**Live demo:** <ADD YOUR DEPLOYED URL>
+**Live demo:** https://ajaia-docs-00is.onrender.com  
+**Walkthrough video:** https://www.loom.com/share/66159f6ef03f47a4a73bac2f44373af0
+
+> Hosted on Render's free tier: the first request after a period of inactivity can take about 50 seconds while the server wakes up.
 
 ## Demo accounts (mocked sign-in, no password)
 

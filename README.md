@@ -16,8 +16,8 @@ A small full-stack document editor inspired by Google Docs: create, rename, edit
 
 ## Features
 
-- **Documents:** create, rename (click the title), edit, autosave (~1 s after typing stops), reopen after refresh, delete (API, owner only).
-- **Rich text (TipTap):** bold, italic, underline, H1/H2, bulleted and numbered lists. Content is stored as HTML, so formatting survives reloads.
+- **Documents:** create, rename (click the title), edit, autosave (~1 s after typing stops) with a visible save status, reopen after refresh, delete (owner only).
+- **Rich text (TipTap):** bold, italic, underline, Normal / Heading 1 / Heading 2, bulleted and numbered lists, word count. Content is stored as HTML, so formatting survives reloads.
 - **File upload:** upload a `.txt` or `.md` file (max 1 MB) on the documents page → it becomes a new editable document. Markdown headings, lists and emphasis are converted; plain-text paragraphs are kept. Other file types are rejected with a clear message.
 - **Sharing:** every document has one owner. The owner can grant edit access by email and remove it. The list page separates *My documents* from *Shared with me*. Collaborators can edit but cannot re-share or delete.
 - **Validation and errors:** empty/too-long titles, unknown share emails, unsupported or too-large files, oversize documents and unauthorised access all return clear errors shown in the UI.
@@ -69,3 +69,14 @@ Note: Render's free tier uses an ephemeral disk, so the SQLite data resets when 
 - No real-time co-editing: if two people edit the same document at once, the last save wins.
 - Only `.txt` and `.md` import (no `.docx`).
 - Single permission level for collaborators (edit).
+
+## Project structure
+
+```
+server/          Express API, SQLite access, tests
+client/          React + Vite front end (TipTap editor)
+docs/            Architecture note, AI workflow note, screenshots
+render.yaml      Render deployment config
+SUBMISSION.md    What is included in the submission
+VIDEO_LINK.txt   Walkthrough video link
+```

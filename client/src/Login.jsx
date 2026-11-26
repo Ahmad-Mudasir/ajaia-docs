@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from './api.js';
+import { Avatar } from './ui.jsx';
 
 const DEMO = [
   { email: 'alice@example.com', name: 'Alice' },
@@ -21,18 +22,27 @@ export default function Login({ onSignIn }) {
 
   return (
     <div className="login">
-      <h1>Ajaia Docs</h1>
-      <p>A lightweight collaborative document editor. Pick a demo account (mocked sign-in, no password).</p>
-      <div className="login-users">
-        {DEMO.map((u) => (
-          <button key={u.email} onClick={() => signIn(u.email)}>
-            <strong>{u.name}</strong>
-            <span>{u.email}</span>
-          </button>
-        ))}
+      <div className="login-card">
+        <div className="brand"><span className="brand-mark">D</span> Docs</div>
+        <h1>Sign in</h1>
+        <p className="muted">Demo environment — choose an account. No password needed.</p>
+        <ul className="account-list">
+          {DEMO.map((u) => (
+            <li key={u.email}>
+              <button onClick={() => signIn(u.email)}>
+                <Avatar name={u.name} size={32} />
+                <span className="account-text">
+                  <strong>{u.name}</strong>
+                  <span>{u.email}</span>
+                </span>
+                <span className="chev">→</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {error && <p className="error">{error}</p>}
+        <p className="muted small">To try sharing: create a document as Alice, share it with bob@example.com, then switch to Bob.</p>
       </div>
-      <p className="hint">Tip: create a document as Alice, share it with bob@example.com, then switch to Bob.</p>
-      {error && <p className="error">{error}</p>}
     </div>
   );
 }

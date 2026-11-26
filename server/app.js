@@ -55,7 +55,8 @@ export function createApp(db, { clientDir } = {}) {
     allUsers: db.prepare('SELECT id, email, name FROM users ORDER BY name'),
     doc: db.prepare('SELECT * FROM documents WHERE id = ?'),
     share: db.prepare('SELECT 1 FROM shares WHERE document_id = ? AND user_id = ?'),
-    owned: db.prepare(`SELECT d.id, d.title, d.updated_at, u.name AS owner_name
+    owned: db.prepare(`SELECT d.id, d.title, d.updated_at, u.name AS owner_name,
+                         (SELECT COUNT(*) FROM shares s WHERE s.document_id = d.id) AS share_count
                        FROM documents d JOIN users u ON u.id = d.owner_id
                        WHERE d.owner_id = ? ORDER BY d.updated_at DESC`),
     shared: db.prepare(`SELECT d.id, d.title, d.updated_at, u.name AS owner_name

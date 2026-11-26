@@ -3,6 +3,7 @@ import { api, getUser, setUser } from './api.js';
 import Login from './Login.jsx';
 import DocList from './DocList.jsx';
 import Editor from './Editor.jsx';
+import { Avatar } from './ui.jsx';
 
 // Minimal hash routing: #/ = list, #/doc/:id = editor.
 function useRoute() {
@@ -41,15 +42,19 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <a href="#/" className="brand">Ajaia Docs</a>
-        <div className="who">
-          Signed in as <strong>{user.name}</strong> ({user.email})
-          <button className="link" onClick={signOut}>Switch user</button>
+        <a href="#/" className="brand">
+          <span className="brand-mark">D</span> Docs
+        </a>
+        <div className="account">
+          <Avatar name={user.name} />
+          <div className="account-text">
+            <strong>{user.name}</strong>
+            <span>{user.email}</span>
+          </div>
+          <button className="btn ghost sm" onClick={signOut}>Switch user</button>
         </div>
       </header>
-      <main>
-        {route.page === 'doc' ? <Editor key={route.id} id={route.id} user={user} /> : <DocList user={user} />}
-      </main>
+      {route.page === 'doc' ? <Editor key={route.id} id={route.id} /> : <DocList />}
     </div>
   );
 }

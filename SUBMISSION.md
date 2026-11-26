@@ -10,12 +10,12 @@
 |---|---|
 | Source code (server + client) | `server/`, `client/`, `package.json` |
 | Setup and run instructions | `README.md` |
-| Architecture note | `ARCHITECTURE.md` |
-| AI workflow note | `AI_WORKFLOW.md` |
+| Architecture note | `docs/ARCHITECTURE.md` |
+| AI workflow note | `docs/AI_WORKFLOW.md` |
 | Automated tests | `server/test/access.test.js` (`npm test`) |
 | Deployment config | `render.yaml` |
 | Walkthrough video link | `VIDEO_LINK.txt` |
-| Screenshots | `screenshots/` |
+| Screenshots | `docs/screenshots/` |
 
 ## Status
 

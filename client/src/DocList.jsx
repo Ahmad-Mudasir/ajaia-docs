@@ -1,20 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
+import { Icon, timeAgo } from './ui.jsx';
 
-function DocTable({ docs, emptyText, showOwner }) {
-  if (!docs.length) return <p className="empty">{emptyText}</p>;
+function DocRows({ docs, empty, shared }) {
+  if (!docs.length) return <div className="empty-state">{empty}</div>;
   return (
-    <ul className="doc-list">
+    <div className="table">
+      <div className="table-head">
+        <span>Name</span>
+        <span>{shared ? 'Owner' : 'Access'}</span>
+        <span>Last edited</span>
+      </div>
       {docs.map((d) => (
-        <li key={d.id}>
-          <a href={`#/doc/${d.id}`}>{d.title}</a>
-          <span className="meta">
-            {showOwner && <>Owner: {d.owner_name} · </>}
-            Updated {new Date(d.updated_at + 'Z').toLocaleString()}
+        <a key={d.id} href={`#/doc/${d.id}`} className="table-row">
+          <span className="name"><Icon name="doc" /> {d.title}</span>
+          <span className="muted">
+            {shared ? d.owner_name : d.share_count ? `Shared with ${d.share_count}` : 'Only you'}
           </span>
-        </li>
+          <span className="muted">{timeAgo(d.updated_at)}</span>
+        </a>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -44,8 +50,9 @@ export default function DocList() {
     e.target.value = '';
     if (!file) return;
     setError('');
-    if (!/\.(txt|md)$/i.test(file.name)) return setError('Only .txt and .md files are supported.');
-    if (file.size > 1_000_000) return setError('File is too large (max 1 MB).');
+    // Checked again on the server; this just gives faster feedback.
+    if (!/\.(txt|md)$/i.test(file.name)) return setError('Only .txt and .md files can be imported.');
+    if (file.size > 1_000_000) return setError('That file is larger than 1 MB.');
     setBusy(true);
     try {
       const form = new FormData();
@@ -59,24 +66,39 @@ export default function DocList() {
   }
 
   return (
-    <div className="list-page">
-      <div className="actions">
-        <button className="primary" onClick={createDoc} disabled={busy}>+ New document</button>
-        <button onClick={() => fileRef.current?.click()} disabled={busy}>Upload .txt / .md</button>
-        <input ref={fileRef} type="file" accept=".txt,.md" hidden onChange={importFile} />
-        <span className="hint">Uploads become new editable documents (max 1 MB).</span>
+    <main className="container">
+      <div className="page-head">
+        <div>
+          <h1>Documents</h1>
+          <p className="muted">Create a document or import a .txt / .md file (up to 1 MB).</p>
+        </div>
+        <div className="row">
+          <button className="btn" onClick={() => fileRef.current?.click()} disabled={busy}>
+            <Icon name="upload" /> Import file
+          </button>
+          <button className="btn primary" onClick={createDoc} disabled={busy}>
+            <Icon name="plus" /> New document
+          </button>
+          <input ref={fileRef} type="file" accept=".txt,.md,text/plain,text/markdown" hidden onChange={importFile} />
+        </div>
       </div>
-      {error && <p className="error">{error}</p>}
+
+      {error && <p className="alert">{error}</p>}
+
       {!lists ? (
-        !error && <p>Loading…</p>
+        !error && <p className="muted">Loading…</p>
       ) : (
         <>
-          <h2>My documents</h2>
-          <DocTable docs={lists.owned} emptyText="You don't own any documents yet." />
-          <h2>Shared with me</h2>
-          <DocTable docs={lists.shared} emptyText="Nothing has been shared with you yet." showOwner />
+          <section>
+            <h2>My documents <span className="count">{lists.owned.length}</span></h2>
+            <DocRows docs={lists.owned} empty="No documents yet. Create one or import a file to get started." />
+          </section>
+          <section>
+            <h2>Shared with me <span className="count">{lists.shared.length}</span></h2>
+            <DocRows docs={lists.shared} shared empty="Documents other people share with you will appear here." />
+          </section>
         </>
       )}
-    </div>
+    </main>
   );
 }

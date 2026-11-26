@@ -10,7 +10,7 @@
 ## Where AI materially sped things up
 
 - Turning my scope decisions into a working Express + SQLite API with access checks and validation.
-- Wiring the TipTap editor, toolbar and autosave in React.
+- Wiring the TipTap editor, toolbar and autosave in React, and a second pass on the UI (layout, typography, share panel) after my review.
 - Writing the automated tests for the sharing rules and the README/architecture docs.
 
 ## What I changed or rejected

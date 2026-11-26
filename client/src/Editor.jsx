@@ -3,6 +3,7 @@ import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { api } from './api.js';
 import SharePanel from './SharePanel.jsx';
+import ConfirmDialog from './ConfirmDialog.jsx';
 import { Avatar, Icon } from './ui.jsx';
 
 const AUTOSAVE_MS = 1000;
@@ -57,6 +58,8 @@ export default function Editor({ id }) {
   const [error, setError] = useState('');
   const [showShare, setShowShare] = useState(false);
   const [words, setWords] = useState(0);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const timer = useRef(null);
   const pending = useRef(null);
 
@@ -134,11 +137,15 @@ export default function Editor({ id }) {
   }
 
   async function remove() {
-    if (!window.confirm(`Delete "${doc.title}"? This can't be undone.`)) return;
+    setDeleting(true);
     try {
+      pending.current = null; // nothing left to save for a deleted document
+      clearTimeout(timer.current);
       await api(`/documents/${doc.id}`, { method: 'DELETE' });
       window.location.hash = '#/';
     } catch (e) {
+      setDeleting(false);
+      setConfirmDelete(false);
       setError(e.message);
     }
   }
@@ -181,7 +188,7 @@ export default function Editor({ id }) {
               {[doc.owner, ...doc.collaborators].slice(0, 4).map((u) => <Avatar key={u.id} name={u.name} size={26} />)}
             </div>
             {doc.isOwner && (
-              <button className="icon-btn" onClick={remove} aria-label="Delete document" title="Delete document"><Icon name="trash" /></button>
+              <button className="icon-btn" onClick={() => setConfirmDelete(true)} aria-label="Delete document" title="Delete document"><Icon name="trash" /></button>
             )}
             <button className={'btn primary' + (showShare ? ' active' : '')} aria-expanded={showShare} onClick={() => setShowShare((v) => !v)}>
               <Icon name="users" /> Share
@@ -198,6 +205,14 @@ export default function Editor({ id }) {
         <div className="footer-meta">{words} {words === 1 ? 'word' : 'words'}</div>
       </div>
 
+      <ConfirmDialog
+        open={confirmDelete}
+        title="Delete this document?"
+        message={<>“{doc.title}” will be permanently deleted{doc.collaborators.length ? ' and removed for everyone it’s shared with' : ''}. This can’t be undone.</>}
+        busy={deleting}
+        onConfirm={remove}
+        onCancel={() => setConfirmDelete(false)}
+      />
       {/* Kept mounted so the panel can animate both open and closed; the grid column pushes the page aside. */}
       <div className="panel-wrap" aria-hidden={!showShare} inert={!showShare}>
         <SharePanel doc={doc} onChange={setDoc} onClose={() => setShowShare(false)} />

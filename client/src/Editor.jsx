@@ -183,7 +183,7 @@ export default function Editor({ id }) {
             {doc.isOwner && (
               <button className="icon-btn" onClick={remove} aria-label="Delete document" title="Delete document"><Icon name="trash" /></button>
             )}
-            <button className="btn primary" onClick={() => setShowShare((v) => !v)}>
+            <button className={'btn primary' + (showShare ? ' active' : '')} aria-expanded={showShare} onClick={() => setShowShare((v) => !v)}>
               <Icon name="users" /> Share
             </button>
           </div>
@@ -198,7 +198,10 @@ export default function Editor({ id }) {
         <div className="footer-meta">{words} {words === 1 ? 'word' : 'words'}</div>
       </div>
 
-      {showShare && <SharePanel doc={doc} onChange={setDoc} onClose={() => setShowShare(false)} />}
+      {/* Kept mounted so the panel can animate both open and closed; the grid column pushes the page aside. */}
+      <div className="panel-wrap" aria-hidden={!showShare} inert={!showShare}>
+        <SharePanel doc={doc} onChange={setDoc} onClose={() => setShowShare(false)} />
+      </div>
     </div>
   );
 }

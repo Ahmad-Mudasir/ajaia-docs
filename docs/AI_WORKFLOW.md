@@ -21,7 +21,7 @@ I made the product decisions and used AI to execute them quickly:
 
 ## What I changed or rejected
 
-- **Rejected the first UI.** The first version worked but looked generic (default blue buttons, plain lists). I asked for a calmer, more product-like design: neutral palette, document "paper" layout, a toolbar with a text-style dropdown, a slide-in share panel with people and roles, a table-style document list with "last edited" times, a visible save status, and subtle motion that respects reduced-motion settings.
+- **Rejected the first UI.** The first version worked but looked generic (default blue buttons, plain lists). I asked for a more product-like design: slate text with green primary actions and purple accents, document "paper" layout, a toolbar with a text-style dropdown, a slide-in share panel with people and roles, a table-style document list with "last edited" times, a visible save status, and subtle motion that respects reduced-motion settings. I then pushed back on the share panel animation: it popped in and out abruptly, so it was reworked to slide open and closed smoothly while pushing the page aside.
 - **Added product details in the same UI pass:** delete for owners (with confirmation), word count, collaborator count on my documents, clearer empty states and error messages.
 - **Cleaned up the repository** so reviewers only see what matters: notes and screenshots moved into `docs/`, build output, `node_modules` and the local database excluded via `.gitignore`.
 - **Caught a false failure in an AI-written test script.** An automated browser check reported sharing as broken; the check was clicking the "Share with" label instead of the Share button. The app was fine; the selector was fixed.
